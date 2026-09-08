@@ -70,3 +70,7 @@ version: this project implements a standalone Microsoft Graph client (via
 MSAL) so triage can run unattended/on a schedule. Claude's own Microsoft 365
 connector is a separate, interactive alternative for ad hoc use inside a
 Claude session — not what this codebase uses.
+
+## License
+
+See [`LICENSE`](./LICENSE).
