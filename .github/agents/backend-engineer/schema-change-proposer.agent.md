@@ -21,8 +21,8 @@ proposal document, not a change to the database.
 - For anything payment-adjacent: whether the new field could hold
   cardholder data or other sensitive data, and if so, flag that explicitly
   — that changes storage/encryption requirements and is a decision for a
-  human plus (likely) `compliance-analyst` review, not something to
-  quietly default on.
+  human (and, once one exists, a dedicated compliance-review agent — not
+  built yet), not something to quietly default on.
 
 ## Output
 

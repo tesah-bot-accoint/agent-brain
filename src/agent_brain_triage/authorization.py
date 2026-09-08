@@ -22,13 +22,20 @@ REQUIRED_FIELDS = (
 
 
 def _field_is_filled(document: str, field: str) -> bool:
-    """Check whether `field: ...` in AUTHORIZATION.md has real content after it."""
-    pattern = rf"^{re.escape(field)}:\s*(.+)$"
-    match = re.search(pattern, document, flags=re.MULTILINE)
+    """Check whether `field: ...` in AUTHORIZATION.md has real content after it.
+
+    A field's value may wrap onto multiple lines (as the shipped template's
+    longer placeholders do); it ends at the next blank line or end of
+    document, not at the next newline. The unfilled placeholder convention
+    is `_(unfilled ...)_`, so a wrapped, still-unfilled value is detected by
+    its prefix rather than requiring an exact match against the short form.
+    """
+    pattern = rf"^{re.escape(field)}:\s*(.*?)(?:\n\s*\n|\Z)"
+    match = re.search(pattern, document, flags=re.MULTILINE | re.DOTALL)
     if not match:
         return False
-    value = match.group(1).strip()
-    return bool(value) and value != "_(unfilled)_"
+    value = " ".join(match.group(1).split())
+    return bool(value) and not value.startswith("_(unfilled")
 
 
 class NotAuthorizedError(Exception):

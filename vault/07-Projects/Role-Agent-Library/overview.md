@@ -23,11 +23,11 @@ property, not just organization.
 ## Status: pilot (4 of 31 roles built)
 
 **Built**: `scrum-master` (6 tasks), `backend-engineer` (5),
-`qa-engineer` (5), `l1-support-engineer` (5) — 21 task-agents, in both
-`.claude/agents/<role>/` and `.github/agents/` (see folder-structure note
-below for why the two aren't laid out the same way).
+`qa-engineer` (5), `l1-support-engineer` (5) — 21 task-agents, identically
+structured in both `.claude/agents/<role>/` and `.github/agents/<role>/`
+(see folder-structure note below for a Copilot-specific caveat on that).
 
-**Not yet built** — roadmap for the remaining ~26 roles once the pilot is
+**Not yet built** — roadmap for the remaining 27 roles once the pilot is
 reviewed:
 
 **Support team (13 total, 1 built)**: L1 Support Engineer ✅, L2 Support
@@ -36,7 +36,7 @@ Support DBA, Security Incident Responder, Fraud Operations Analyst,
 Compliance/Audit Support Specialist, Hotfix Release Coordinator, Support
 Knowledge Base Specialist, Support Metrics Analyst, Support Team Lead.
 
-**Enhancements team (18 total, 2 built)**: Product Owner, Scrum Master ✅,
+**Enhancements team (18 total, 3 built)**: Product Owner, Scrum Master ✅,
 Business Analyst, Solutions/Software Architect, Backend Engineer ✅,
 Frontend Engineer, Platform/Infrastructure Engineer, QA/Test Engineer ✅,
 DevOps Engineer, Feature DBA, Security Engineer (AppSec), Compliance

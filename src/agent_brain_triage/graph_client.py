@@ -27,7 +27,7 @@ class GraphClient(Protocol):
 class GraphMailClient:
     """Reads the signed-in user's inbox via Microsoft Graph. Read-only.
 
-    Requires `msgraph-sdk` and a bearer token obtained via
+    Requires `httpx` and a bearer token obtained via
     `agent_brain_triage.auth.get_access_token`. This class never calls any
     endpoint capable of sending, deleting, or moving mail.
     """
@@ -36,7 +36,7 @@ class GraphMailClient:
         self._access_token = access_token
 
     def fetch_inbox_messages(self, top: int = 25) -> list[EmailMessage]:
-        # Deferred import: keeps `msgraph-sdk` optional for dry-run-only use.
+        # Deferred import: keeps httpx's usage scoped to the live path only.
         import httpx
 
         headers = {"Authorization": f"Bearer {self._access_token}"}

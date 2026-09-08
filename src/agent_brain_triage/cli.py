@@ -79,6 +79,14 @@ def main(argv: list[str] | None = None) -> int:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     run_parser = subparsers.add_parser("run", help="Triage the inbox and write a to-do note.")
+    # --dry-run and --live are mutually exclusive, but only args.live is
+    # actually read below: --dry-run exists purely so callers/scripts can
+    # pass it explicitly for clarity, since it's already the default. Never
+    # branch on args.dry_run instead of args.live — the two are each
+    # other's exact negation by construction (the mutually-exclusive
+    # group's default only fires when neither flag is given), so adding a
+    # second live/dry-run source of truth would just create a place for
+    # them to drift out of sync.
     mode = run_parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--dry-run",
