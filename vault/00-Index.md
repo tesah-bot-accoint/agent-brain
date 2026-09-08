@@ -31,6 +31,10 @@ actual Microsoft Graph calls live in `src/agent_brain_triage/`, not here.
   - [[06-Governance/gov-email-ai-considerations|AI agents + government email — what to check before authorizing]]
 - [[07-Projects/Inbox-Triage/overview|Inbox-Triage project]] — this
   project's own notes; generated `TODO-*.md` notes land in this folder too
+- [[07-Projects/Role-Agent-Library/overview|Role-Agent Library]] — a
+  role-based agent template for an enterprise payment application's
+  Support and Enhancements teams (not something that runs on
+  `agent-brain` itself)
 
 ## Where to start
 
