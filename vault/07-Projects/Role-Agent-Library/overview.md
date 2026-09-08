@@ -43,23 +43,33 @@ DevOps Engineer, Feature DBA, Security Engineer (AppSec), Compliance
 Analyst, UX/UI Designer, Release Manager, Technical Writer, Data/Reporting
 Analyst, Tech Lead/Code Reviewer, Third-Party Integration Manager.
 
-## Folder-structure difference between Claude and Copilot — a real platform limitation
+## Both trees use real nested role folders — with one known caveat for Copilot
 
-Verified against current docs/issue trackers, not assumed:
+`.claude/agents/<role>/<task>.md` and `.github/agents/<role>/<task>.agent.md`
+are now structurally identical (same role folders, same task filenames,
+just a different extension and a `name` field carrying the role prefix
+instead of the filename). Kept this way deliberately for human/organizational
+consistency, even though the two platforms don't currently support it
+equally:
 
-- **Claude Code** (`.claude/agents/`) scans **recursively**, so real
-  nested role subfolders work: `.claude/agents/scrum-master/sprint-planner.md`.
-  Agent identity comes from the `name` frontmatter field, not the file
-  path, so every task-agent's `name` is role-prefixed
-  (`scrum-master-sprint-planner`) to stay unique across the whole tree.
-- **GitHub Copilot** (`.github/agents/`) does **not** reliably discover
-  agents in nested folders as of this writing (open microsoft/vscode and
-  github/copilot-cli issues, March–April 2026) — agents must sit flat at
-  the top level of `.github/agents/`. So the Copilot side uses flat files
-  with the same role-prefixed names as filenames:
-  `.github/agents/scrum-master-sprint-planner.agent.md`. Same content,
-  different physical layout, purely to work around today's Copilot
-  limitation — revisit flattening once Copilot ships recursive discovery.
+- **Claude Code** scans `.claude/agents/` **recursively** — nested role
+  subfolders are the documented, fully-supported way to organize agents.
+  Identity comes from the `name` frontmatter field, not the file path, so
+  every task-agent's `name` is role-prefixed (`scrum-master-sprint-planner`)
+  to stay unique across the whole tree regardless of folder layout.
+- **GitHub Copilot** does **not** yet reliably discover agents nested under
+  `.github/agents/**/*.agent.md` — open microsoft/vscode and
+  github/copilot-cli issues (still unresolved as of April 2026) confirm
+  this, and GitHub's own community discussion calls the available
+  workarounds (symlinks, `applyTo`-scoped instructions, a parent file
+  pointing at children) "brittle and inconsistent." **So today, Copilot
+  may not auto-discover these role-folder agents** — the folders exist for
+  organizational consistency with Claude Code and to be ready once Copilot
+  ships recursive discovery (tracked in the issues above), not as a
+  guarantee they work in Copilot right now. If live Copilot discovery is
+  needed immediately, the fallback is flattening `.github/agents/` back to
+  role-prefixed filenames at the top level — structurally straightforward
+  to redo if that turns out to matter more than the folder consistency.
 
 ## Design decisions carried from the pilot
 
